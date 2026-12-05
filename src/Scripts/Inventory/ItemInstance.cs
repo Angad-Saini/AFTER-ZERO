@@ -19,7 +19,12 @@ public partial class ItemInstance
 		set => _condition = Mathf.Clamp(value, 0.0f, 100.0f);
 	}
 
-	public bool IsRotated { get; set; } = false;
+	private bool _isRotated = false;
+	public bool IsRotated
+	{
+		get => _isRotated; 
+		set => _isRotated = value;
+	}
 
 	public Vector2I GridPosition { get; set;}
 

@@ -117,6 +117,53 @@ public partial class StorageContainer
 		
 	}
 
+	public bool MoveItem(ItemInstance item, Vector2I newPosition)
+	{
+		if (item == null || item.Data == null)
+		{
+			return false;
+		}
+
+		if (!_items.Contains(item))
+		{
+			return false;
+		}
+
+		if (!CanPlaceItem(item, newPosition))
+		{
+			return false;
+		}
+
+		item.GridPosition = newPosition;
+		return true;
+
+	}
+
+	public bool RotateItem(ItemInstance item)
+	{
+		if (item == null || item.Data == null)
+		{
+			return false;
+		}
+
+		if (!_items.Contains(item))
+		{
+			return false;
+		}	
+
+		bool previousRotation = item.IsRotated;
+		item.IsRotated = !item.IsRotated;
+
+		if (!CanPlaceItem(item, item.GridPosition))
+		{
+			item.IsRotated = previousRotation;
+			return false;
+		}
+
+		return true;
+
+	}
+
 	public StorageContainer(int cols, int rows)
 	{
 		if (cols < 1 || rows < 1)
