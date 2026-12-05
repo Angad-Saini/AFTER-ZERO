@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c55u0xrgu3bfw"]
+
+[ext_resource type="PackedScene" uid="uid://rigeimeal5gl" path="res://src/Scenes/World/world.tscn" id="1_5dhmi"]
+[ext_resource type="PackedScene" uid="uid://bhs0p8wntfyq6" path="res://src/Scenes/Player/player.tscn" id="2_12u7b"]
+
+[node name="Game" type="Node" unique_id=675672124]
+
+[node name="World" parent="." unique_id=969297695 instance=ExtResource("1_5dhmi")]
+
+[node name="Player" parent="." unique_id=1750856554 instance=ExtResource("2_12u7b")]

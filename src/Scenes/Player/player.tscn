@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bhs0p8wntfyq6"]
+
+[ext_resource type="Script" uid="uid://cfafhxpexs1ud" path="res://src/Scenes/Player/Player.cs" id="1_4tblw"]
+[ext_resource type="Texture2D" uid="uid://dru6mrg1jxdjt" path="res://icon.svg" id="2_bt5cm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jnyxo"]
+size = Vector2(63, 64)
+
+[node name="Player" type="CharacterBody2D" unique_id=1750856554]
+script = ExtResource("1_4tblw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1629486434]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_bt5cm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=985433218]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_jnyxo")
+
+[node name="Weapon" type="Node2D" parent="." unique_id=326074059]
+
+[node name="WeaponSprite" type="Sprite2D" parent="Weapon" unique_id=1706365890]
