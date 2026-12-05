@@ -1,0 +1,47 @@
+using Godot;
+using System;
+
+[GlobalClass]
+public partial class ItemData : Resource
+{
+
+	public enum Rarity
+	{
+		Common,
+		Uncommon,
+		Rare,
+		Epic,
+		Legendary,
+		Mythic,
+		Divine,
+	}
+
+	public enum Category
+	{
+		Medical,
+		Food,
+		Equipment,
+		Weapon,
+	}
+
+	// ITEM NAME
+	[Export] public string ItemName = "";	
+
+	// ITEM DESCRIPTION
+	[Export] public string ItemDescription = "";
+
+	// ITEM SPRITE (ICON)
+	[Export] public Texture2D Icon;
+
+	// GRID SIZE 1x1 (width x height)
+	[Export] public int Width = 1;
+	[Export] public int Height = 1;
+
+	// ITEM RARITY
+	[Export] public Rarity ItemRarity = Rarity.Uncommon;
+
+	// CATEGORY
+	[Export] public Category ItemCategory = Category.Equipment;
+
+	[Export] public int MaxStack = 1;
+}
