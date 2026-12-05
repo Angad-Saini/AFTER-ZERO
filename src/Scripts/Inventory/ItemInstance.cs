@@ -21,6 +21,8 @@ public partial class ItemInstance
 
 	public bool IsRotated { get; set; } = false;
 
+	public Vector2I GridPosition { get; set;}
+
 	public ItemInstance(ItemData data, int quantity = 1)
 	{
 		Data = data ?? throw new ArgumentNullException(nameof(data));
