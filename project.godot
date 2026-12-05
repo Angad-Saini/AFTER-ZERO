@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="DEAD SIGNAL"
+config/name="After Zero"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -24,7 +24,7 @@ window/stretch/mode="canvas_items"
 
 [dotnet]
 
-project/assembly_name="DEAD SIGNAL"
+project/assembly_name="AfterZero"
 
 [input]
 

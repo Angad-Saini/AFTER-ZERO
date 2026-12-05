@@ -1,30 +1,62 @@
 # AFTER ZERO
 
-**A 2D top-down zombie survival shooter built with Godot 4 .NET and C#.**
+> **SURVIVAL IS ALL THAT REMAINS.**
 
-After Zero is a pixel-art survival game set in an abandoned city overrun by zombies. Fight through increasingly difficult waves, manage your resources, and survive in an environment where visibility is limited.
+A 2D pixel-art psychological horror extraction-survival game built with **Godot 4 .NET and C#**.
 
-> When the world goes dark, survival becomes a matter of what you can see.
+The world has collapsed. Abandoned city districts are filled with the infected, forgotten supplies, and things best left unexplored.
 
-## About
+Enter a district. Scavenge what you can. Survive long enough to extract.
 
-After Zero is a personal game development project focused on building a modular and maintainable 2D game while exploring gameplay programming, enemy AI, game architecture, and visual design.
+**Getting out is the objective. Everything else is a risk.**
 
-The game features mouse-based aiming, a directional vision system, and wave-based zombie survival.
+---
+
+## About the Game
+
+**AFTER ZERO** is an extraction-survival horror game set in an abandoned urban environment.
+
+Each expedition begins with a deployment into a selected city district. Players choose when to enter, search the environment for useful supplies, and decide how much they're willing to risk before extraction becomes available.
+
+Every expedition carries consequences. Failing to extract means losing all equipment brought into the expedition and everything collected during it. Items stored safely at the safehouse remain untouched.
+
+## Core Gameplay
+
+- **Choose Your Deployment:** Select a district and the time of day before entering.
+- **Scavenge:** Search abandoned locations for resources and useful items.
+- **Time-Based Loot:** Item availability and rarity can vary depending on the selected time of day.
+- **Extraction:** Extraction becomes available after five minutes of looting.
+- **Risk and Reward:** Stay longer to search for more valuable supplies, but risk losing everything you're carrying.
+- **Permanent Stash:** Items safely stored at the safehouse are protected from failed expeditions.
+
+## Atmosphere
+
+The game focuses on grounded survival horror and psychological tension.
+
+- Abandoned urban environments.
+- Limited visibility and oppressive lighting.
+- Environmental storytelling.
+- Distant sounds and unexplained disturbances.
+- Long stretches of silence and uncertainty.
+- A gritty, detailed pixel-art visual style.
+
+Not every unsettling event needs to become a fight. Sometimes the uncertainty is the threat.
 
 ## Planned Features
 
 - [x] Basic player movement
-- [ ] Mouse-based aiming
-- [ ] Weapon and shooting system
-- [ ] Bullet mechanics
-- [ ] Zombie AI and pathfinding
-- [ ] Directional vision and darkness system
-- [ ] Wave-based enemy spawning
-- [ ] Health and damage system
-- [ ] Ammo and reloading
-- [ ] Score and progression system
-- [ ] Main menu and game-over screen
+- [ ] Safehouse and deployment system
+- [ ] Selectable city districts
+- [ ] Selectable deployment time
+- [ ] Loot spawning and rarity system
+- [ ] Inventory and equipment management
+- [ ] Five-minute extraction unlock
+- [ ] Extraction and failed-expedition handling
+- [ ] Persistent safehouse stash
+- [ ] Zombie behaviour and AI
+- [ ] Time-dependent environmental systems
+- [ ] Audio and atmosphere systems
+- [ ] Main menu and game interface
 
 ## Tech Stack
 
@@ -35,76 +67,28 @@ The game features mouse-based aiming, a directional vision system, and wave-base
 | Git & GitHub | Version control |
 | Pixel Art | Visual direction |
 
-## Project Structure
+## Development
 
-```text
-AfterZero/
-│
-├── Assets/
-│   ├── Sprites/
-│   ├── Tilesets/
-│   ├── Audio/
-│   └── Fonts/
-│
-├── Scenes/
-│   ├── Game/
-│   │   ├── Game.tscn
-│   │   └── Game.cs
-│   │
-│   ├── World/
-│   │   ├── World.tscn
-│   │   └── World.cs
-│   │
-│   ├── Player/
-│   │   ├── Player.tscn
-│   │   └── Player.cs
-│   │
-│   ├── Enemies/
-│   └── UI/
-│
-├── Scripts/
-│   ├── Autoloads/
-│   │   ├── Globals.cs
-│   │   └── SignalBus.cs
-│   │
-│   └── Components/
-│       ├── Health/
-│       ├── Hurtbox/
-│       └── Hitbox/
-│
-├── Resources/
-└── project.godot
-```
+AFTER ZERO is currently in early development.
 
-## Architecture
+The initial focus is on building a solid player foundation and establishing the game's core architecture before implementing the larger extraction and survival systems.
 
-The project follows a modular approach to keep gameplay systems organised and reusable.
-
-- **Scenes:** Contain individual game objects and their scene-specific behaviour.
-- **Autoloads:** Handle globally accessible systems and shared game state.
-- **Components:** Provide reusable functionality that can be shared between different game objects.
-- **Resources:** Store reusable game data and custom resource definitions.
-
-## Development Status
-
-**Currently in development.**
-
-The project is in its early development stage. The current focus is on establishing the player foundation before moving into combat mechanics, enemy behaviour, and the vision system.
+The project is also an opportunity to explore modular game architecture, gameplay programming, AI behaviour, and environmental design.
 
 ## Project Goals
 
-- Build a complete and playable 2D survival game.
-- Practise modular and reusable game architecture.
-- Explore enemy AI, combat systems, and game mechanics.
-- Improve C# and Godot development skills.
-- Create a polished game development portfolio project.
+- Build a complete and playable extraction-survival experience.
+- Develop modular and reusable gameplay systems.
+- Explore game architecture using Godot and C#.
+- Create an atmospheric and memorable horror experience.
+- Build a polished game development portfolio project.
 
 ## Author
 
 **Angad Singh Saini**
 
-- GitHub: [Angad-Saini](https://github.com/Angad-Saini)
+- [GitHub](https://github.com/Angad-Saini)
 
 ---
 
-*After Zero — Survive what remains.*
+*AFTER ZERO — Survival is all that remains.*
