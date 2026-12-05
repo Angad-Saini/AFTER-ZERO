@@ -4,4 +4,9 @@
 
 [resource]
 script = ExtResource("1_ht3np")
+ItemName = "Bandage"
+ItemDescription = "Used for basic medical treatment."
+ItemRarity = 0
+ItemCategory = 0
+MaxStack = 4
 metadata/_custom_type_script = "uid://ddsxewj83hqd8"

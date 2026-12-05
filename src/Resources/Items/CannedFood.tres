@@ -4,4 +4,10 @@
 
 [resource]
 script = ExtResource("1_03jws")
+ItemName = "Canned Food"
+ItemDescription = "Just ur average canned food."
+Height = 2
+ItemRarity = 0
+ItemCategory = 1
+MaxStack = 2
 metadata/_custom_type_script = "uid://ddsxewj83hqd8"

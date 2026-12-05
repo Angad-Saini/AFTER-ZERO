@@ -4,4 +4,11 @@
 
 [resource]
 script = ExtResource("1_vrjgc")
+ItemName = "Medical Kit"
+ItemDescription = "Just a med kit."
+Width = 2
+Height = 2
+ItemRarity = 2
+ItemCategory = 0
+MaxStack = 2
 metadata/_custom_type_script = "uid://ddsxewj83hqd8"

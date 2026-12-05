@@ -4,4 +4,8 @@
 
 [resource]
 script = ExtResource("1_837b7")
+ItemName = "Batteries"
+ItemDescription = "Just a AAA Battery"
+Height = 2
+MaxStack = 4
 metadata/_custom_type_script = "uid://ddsxewj83hqd8"

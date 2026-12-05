@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.ComponentModel;
 
 [GlobalClass]
 public partial class ItemData : Resource
@@ -24,6 +25,17 @@ public partial class ItemData : Resource
 		Weapon,
 	}
 
+	public enum EquipmentSlot
+	{
+		None,
+		Headwear,
+		BodyArmour,
+		Shirt,
+		LegArmour,
+		Pants,
+		Shoes
+	}
+
 	// ITEM NAME
 	[Export] public string ItemName = "";	
 
@@ -42,6 +54,8 @@ public partial class ItemData : Resource
 
 	// CATEGORY
 	[Export] public Category ItemCategory = Category.Equipment;
+
+	[Export] public EquipmentSlot EquipSlot = EquipmentSlot.None;
 
 	[Export] public int MaxStack = 1;
 }
