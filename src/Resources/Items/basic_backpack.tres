@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bbeb8t1dbfl67"]
+
+[ext_resource type="Script" uid="uid://ddsxewj83hqd8" path="res://src/Resources/Items/ItemData.cs" id="1_avp1m"]
+
+[resource]
+script = ExtResource("1_avp1m")
+ItemName = "Basic Backpack"
+Width = 2
+Height = 2
+ItemRarity = 0
+EquipSlot = 7
+IsStorage = true
+StorageColumns = 4
+StorageRows = 4
+metadata/_custom_type_script = "uid://ddsxewj83hqd8"

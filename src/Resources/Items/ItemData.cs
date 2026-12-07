@@ -33,7 +33,10 @@ public partial class ItemData : Resource
 		Shirt,
 		LegArmour,
 		Pants,
-		Shoes
+		Shoes,
+		Backpack,
+		Fannypack,
+		Duffelbag
 	}
 
 	// ITEM NAME
@@ -58,4 +61,9 @@ public partial class ItemData : Resource
 	[Export] public EquipmentSlot EquipSlot = EquipmentSlot.None;
 
 	[Export] public int MaxStack = 1;
+
+	[Export] public bool IsStorage = false;
+	[Export] public int StorageColumns = 0;
+	[Export] public int StorageRows = 0;
+
 }

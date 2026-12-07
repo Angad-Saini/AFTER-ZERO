@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bw0egenjyq0jw"]
+
+[ext_resource type="Script" uid="uid://ddsxewj83hqd8" path="res://src/Resources/Items/ItemData.cs" id="1_ecams"]
+
+[resource]
+script = ExtResource("1_ecams")
+ItemName = "Basic Shirt"
+Width = 2
+Height = 2
+ItemRarity = 0
+EquipSlot = 3
+IsStorage = true
+StorageColumns = 2
+StorageRows = 2
+metadata/_custom_type_script = "uid://ddsxewj83hqd8"

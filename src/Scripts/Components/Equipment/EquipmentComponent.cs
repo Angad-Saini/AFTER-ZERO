@@ -4,6 +4,7 @@ using Godot;
 public partial class EquipmentComponent
 {
 	private Dictionary<ItemData.EquipmentSlot, ItemInstance> equippedItems = new();
+	public IReadOnlyDictionary<ItemData.EquipmentSlot, ItemInstance> EquippedItems => equippedItems;
 
 	public bool EquipItem(ItemData.EquipmentSlot slot, ItemInstance item, StorageContainer inventory)
 	{
@@ -79,6 +80,22 @@ public partial class EquipmentComponent
 		return true;
 	}
 
+
+	public bool RemoveEquippedItem(ItemData.EquipmentSlot slot, ItemInstance item)
+	{
+		if (item == null)
+			return false;
+
+		if (!equippedItems.TryGetValue(slot, out ItemInstance equippedItem))
+			return false;
+
+		if (equippedItem != item)
+			return false;
+
+		equippedItems[slot] = null;
+		return true;
+	}
+
 	public EquipmentComponent()
 	{
 		equippedItems.Add(ItemData.EquipmentSlot.Headwear, null);
@@ -87,6 +104,9 @@ public partial class EquipmentComponent
 		equippedItems.Add(ItemData.EquipmentSlot.LegArmour, null);
 		equippedItems.Add(ItemData.EquipmentSlot.Pants, null);
 		equippedItems.Add(ItemData.EquipmentSlot.Shoes, null);
+		equippedItems.Add(ItemData.EquipmentSlot.Backpack, null);
+		equippedItems.Add(ItemData.EquipmentSlot.Fannypack, null);
+		equippedItems.Add(ItemData.EquipmentSlot.Duffelbag, null);
 	}
 
 }

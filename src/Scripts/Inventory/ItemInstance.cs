@@ -5,6 +5,8 @@ public partial class ItemInstance
 {
 	public ItemData Data { get; } 
 
+	public StorageContainer Container { get; private set;}
+
 	private int _quantity = 1;
 	public int Quantity
 	{
@@ -28,10 +30,19 @@ public partial class ItemInstance
 
 	public Vector2I GridPosition { get; set;}
 
+	public void MakeStorage(ItemData data)
+	{
+		if (data.IsStorage)
+		{
+			Container = new StorageContainer(data.StorageColumns, data.StorageRows);
+		}
+	}
+
 	public ItemInstance(ItemData data, int quantity = 1)
 	{
 		Data = data ?? throw new ArgumentNullException(nameof(data));
 		Quantity = quantity;
+		MakeStorage(data);
 	}
 
 }
