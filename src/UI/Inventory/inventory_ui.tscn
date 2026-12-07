@@ -1,0 +1,201 @@
+
+[gd_scene format=3 uid="uid://ggdi58f1wl0l"]
+
+[ext_resource type="Script" uid="uid://qfvj0ran5bjg" path="res://src/UI/Inventory/InventoryUi.cs" id="1_8pwht"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jnyxo"]
+bg_color = Color(0.09411765, 0.09411765, 0.09411765, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+
+[node name="InventoryUI" type="CanvasLayer" unique_id=953230574]
+script = ExtResource("1_8pwht")
+
+[node name="Root" type="Control" parent="." unique_id=1710061938]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panels" type="HBoxContainer" parent="Root" unique_id=1092849269]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="EquipmentPanel" type="PanelContainer" parent="Root/Panels" unique_id=110860789]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/Panels/EquipmentPanel" unique_id=694437239]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="EquipmentContent" type="VBoxContainer" parent="Root/Panels/EquipmentPanel/MarginContainer" unique_id=1656142243]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent" unique_id=419104760]
+layout_mode = 2
+text = "EQUIPMENT"
+
+[node name="HSeparator" type="HSeparator" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent" unique_id=171767214]
+layout_mode = 2
+
+[node name="EquipmentSlots" type="GridContainer" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent" unique_id=146266935]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="HeadwearSlot" type="PanelContainer" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent/EquipmentSlots" unique_id=1176091292]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jnyxo")
+
+[node name="SlotContent" type="VBoxContainer" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent/EquipmentSlots/HeadwearSlot" unique_id=2064917051]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SlotName" type="Label" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent/EquipmentSlots/HeadwearSlot/SlotContent" unique_id=2123539825]
+layout_mode = 2
+text = "HEADWEAR"
+
+[node name="ItemName" type="Label" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent/EquipmentSlots/HeadwearSlot/SlotContent" unique_id=1208578082]
+layout_mode = 2
+text = "Empty"
+
+[node name="BodyArmourSlot" type="PanelContainer" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent/EquipmentSlots" unique_id=1386829762]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jnyxo")
+
+[node name="SlotContent" type="VBoxContainer" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent/EquipmentSlots/BodyArmourSlot" unique_id=2104387154]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SlotName" type="Label" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent/EquipmentSlots/BodyArmourSlot/SlotContent" unique_id=1039162470]
+layout_mode = 2
+text = "BODY ARMOUR"
+
+[node name="ItemName" type="Label" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent/EquipmentSlots/BodyArmourSlot/SlotContent" unique_id=354937445]
+layout_mode = 2
+text = "Empty"
+
+[node name="ShirtSlot" type="PanelContainer" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent/EquipmentSlots" unique_id=672266183]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jnyxo")
+
+[node name="SlotContent" type="VBoxContainer" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent/EquipmentSlots/ShirtSlot" unique_id=1889626106]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SlotName" type="Label" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent/EquipmentSlots/ShirtSlot/SlotContent" unique_id=1144428653]
+layout_mode = 2
+text = "SHIRT"
+
+[node name="ItemName" type="Label" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent/EquipmentSlots/ShirtSlot/SlotContent" unique_id=594627762]
+layout_mode = 2
+text = "Empty"
+
+[node name="LegArmourSlot" type="PanelContainer" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent/EquipmentSlots" unique_id=1994449871]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jnyxo")
+
+[node name="SlotContent" type="VBoxContainer" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent/EquipmentSlots/LegArmourSlot" unique_id=1506454719]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SlotName" type="Label" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent/EquipmentSlots/LegArmourSlot/SlotContent" unique_id=1836211441]
+layout_mode = 2
+text = "LEG ARMOUR"
+
+[node name="ItemName" type="Label" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent/EquipmentSlots/LegArmourSlot/SlotContent" unique_id=788225940]
+layout_mode = 2
+text = "Empty"
+
+[node name="PantsSlot" type="PanelContainer" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent/EquipmentSlots" unique_id=408878276]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jnyxo")
+
+[node name="SlotContent" type="VBoxContainer" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent/EquipmentSlots/PantsSlot" unique_id=181415543]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SlotName" type="Label" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent/EquipmentSlots/PantsSlot/SlotContent" unique_id=232034470]
+layout_mode = 2
+text = "PANTS"
+
+[node name="ItemName" type="Label" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent/EquipmentSlots/PantsSlot/SlotContent" unique_id=564472203]
+layout_mode = 2
+text = "Empty"
+
+[node name="ShoesSlot" type="PanelContainer" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent/EquipmentSlots" unique_id=740893969]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jnyxo")
+
+[node name="SlotContent" type="VBoxContainer" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent/EquipmentSlots/ShoesSlot" unique_id=456707145]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SlotName" type="Label" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent/EquipmentSlots/ShoesSlot/SlotContent" unique_id=96432194]
+layout_mode = 2
+text = "SHOES"
+
+[node name="ItemName" type="Label" parent="Root/Panels/EquipmentPanel/MarginContainer/EquipmentContent/EquipmentSlots/ShoesSlot/SlotContent" unique_id=906667238]
+layout_mode = 2
+text = "Empty"
+
+[node name="NearbyPanel" type="PanelContainer" parent="Root/Panels" unique_id=1383499260]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/Panels/NearbyPanel" unique_id=261711095]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="NearbyContent" type="VBoxContainer" parent="Root/Panels/NearbyPanel/MarginContainer" unique_id=347994147]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StoragePanel" type="PanelContainer" parent="Root/Panels" unique_id=520120300]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 4.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/Panels/StoragePanel" unique_id=678845906]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="StorageContent" type="VBoxContainer" parent="Root/Panels/StoragePanel/MarginContainer" unique_id=37836642]
+layout_mode = 2
+theme_override_constants/separation = 12
