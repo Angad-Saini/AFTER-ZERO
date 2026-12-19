@@ -33,12 +33,6 @@ public partial class InventoryUi : CanvasLayer
         Refresh();
     }
 
-    public override void _Process(double delta)
-    {
-        if (IsOpen)
-            RefreshNearby();
-    }
-
     public void Toggle()
     {
         IsOpen = !IsOpen;
@@ -122,29 +116,55 @@ public partial class InventoryUi : CanvasLayer
             if (distance > 120.0f) continue;
             count++;
 
-            Button itemButton = new Button
+            InventoryDragCell nearbyItem = new InventoryDragCell
             {
-                Text = worldItem.Item.Data.ItemName + "  ·  " + Mathf.RoundToInt(distance) + " px",
+                DragKey = RegisterWorldDrag(worldItem),
                 CustomMinimumSize = new Vector2(0, 42),
                 SizeFlagsHorizontal = Control.SizeFlags.ExpandFill
             };
-            itemButton.TooltipText = "Ctrl + click to pick up";
-            itemButton.GuiInput += input =>
+            nearbyItem.AddChild(new Label
+            {
+                Text = worldItem.Item.Data.ItemName + "  ·  " + Mathf.RoundToInt(distance) + " px",
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
+                MouseFilter = Control.MouseFilterEnum.Ignore
+            });
+            nearbyItem.GuiInput += input =>
             {
                 if (input is InputEventMouseButton mouse && mouse.Pressed &&
-                    mouse.ButtonIndex == MouseButton.Left && (mouse.CtrlPressed || mouse.IsCommandOrControlPressed()))
+                    mouse.ButtonIndex == MouseButton.Left && mouse.CtrlPressed)
                 {
                     PickUpWorldItem(worldItem);
-                    itemButton.AcceptEvent();
+                    nearbyItem.AcceptEvent();
                 }
             };
-            nearbyContent.AddChild(itemButton);
+            nearbyContent.AddChild(nearbyItem);
         }
 
         if (count == 0)
             nearbyContent.AddChild(new Label { Text = "No items nearby." });
         else
-            nearbyContent.AddChild(new Label { Text = "Ctrl + click an item to pick it up." });
+            nearbyContent.AddChild(new Label { Text = "Ctrl + click or drag loot into storage." });
+
+        InventoryDragCell dropZone = new InventoryDragCell
+        {
+            CustomMinimumSize = new Vector2(0, 64),
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+            DropHandler = (key, at) => HandleWorldDrop(key)
+        };
+        StyleBoxFlat dropStyle = new StyleBoxFlat();
+        dropStyle.BgColor = new Color(0.18f, 0.07f, 0.07f);
+        dropStyle.SetBorderWidthAll(1);
+        dropStyle.BorderColor = new Color(0.55f, 0.20f, 0.20f);
+        dropZone.AddThemeStyleboxOverride("panel", dropStyle);
+        dropZone.AddChild(new Label
+        {
+            Text = "DROP HERE  ·  WORLD",
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        });
+        nearbyContent.AddChild(dropZone);
     }
 
     private void PickUpWorldItem(WorldItem worldItem)
@@ -170,12 +190,26 @@ public partial class InventoryUi : CanvasLayer
         return key;
     }
 
+    private string RegisterWorldDrag(WorldItem worldItem)
+    {
+        string key = "world_" + (++dragCounter);
+        dragItems[key] = new DragRecord { Item = worldItem.Item, WorldItem = worldItem };
+        return key;
+    }
+
     private void HandleGridDrop(string key, StorageContainer destination, Vector2I position)
     {
         if (!dragItems.TryGetValue(key, out DragRecord record)) return;
         bool success = false;
         if (record.WorldItem != null)
-            success = player.Inventory.PickUpItem(record.WorldItem, position);
+        {
+            success = destination.AddItem(record.Item, position);
+            if (success)
+            {
+                record.WorldItem.GetParent().RemoveChild(record.WorldItem);
+                record.WorldItem.QueueFree();
+            }
+        }
         else if (record.Source != null && record.Source != destination)
             success = record.Source.TransferItemTo(record.Item, destination, position);
         else if (record.Source == destination)
@@ -191,8 +225,8 @@ public partial class InventoryUi : CanvasLayer
         if (record.WorldItem == null)
         {
             Node world = GetTree().CurrentScene?.GetNodeOrNull("World") ?? GetTree().CurrentScene;
-            if (world != null)
-                player.Inventory.DropItem(record.Item, world, player.GlobalPosition + new Vector2(48, 0));
+            if (world != null && record.Source != null)
+                player.Inventory.DropItem(record.Item, record.Source, world, player.GlobalPosition + new Vector2(48, 0));
         }
         dragItems.Clear();
         Refresh();
