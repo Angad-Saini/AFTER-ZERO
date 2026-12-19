@@ -248,7 +248,8 @@ public partial class InventoryUi : CanvasLayer
                     HorizontalAlignment = HorizontalAlignment.Center,
                     VerticalAlignment = VerticalAlignment.Center,
                     AutowrapMode = TextServer.AutowrapMode.Word,
-                    ClipText = true
+                    ClipText = true,
+                    MouseFilter = Control.MouseFilterEnum.Ignore
                 });
                 grid.AddChild(cell);
             }
