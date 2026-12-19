@@ -21,7 +21,7 @@ public partial class Player : CharacterBody2D
         if (@event is InputEventKey key &&
             key.Pressed &&
             !key.Echo &&
-            key.PhysicalKeycode == Key.I)
+            key.PhysicalKeycode == Key.Tab)
         {
             inventoryUi.Toggle();
             GetViewport().SetInputAsHandled();
