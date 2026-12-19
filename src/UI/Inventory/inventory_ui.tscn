@@ -2,6 +2,7 @@
 [gd_scene format=3 uid="uid://ggdi58f1wl0l"]
 
 [ext_resource type="Script" uid="uid://qfvj0ran5bjg" path="res://src/UI/Inventory/InventoryUi.cs" id="1_8pwht"]
+[ext_resource type="Script" path="res://src/UI/Inventory/InventoryDragCell.cs" id="2_drag"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jnyxo"]
 bg_color = Color(0.09411765, 0.09411765, 0.09411765, 1)
@@ -167,6 +168,7 @@ layout_mode = 2
 text = "Empty"
 
 [node name="NearbyPanel" type="PanelContainer" parent="Root/Panels" unique_id=1383499260]
+script = ExtResource("2_drag")
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
