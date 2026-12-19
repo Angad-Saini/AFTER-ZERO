@@ -112,6 +112,33 @@ public partial class InventoryComponent
         return true;
     }
 
+
+    public bool DropItem(ItemInstance item, StorageContainer source, Node world, Vector2 position)
+    {
+        if (item == null || source == null || world == null)
+            return false;
+
+        PackedScene worldItemScene = GD.Load<PackedScene>("res://src/Scenes/Items/WorldItem/world_item.tscn");
+        if (worldItemScene == null)
+            return false;
+
+        WorldItem worldItem = worldItemScene.Instantiate<WorldItem>();
+        if (worldItem == null)
+            return false;
+
+        worldItem.Initialize(item);
+        if (!source.RemoveItem(item))
+        {
+            worldItem.Free();
+            return false;
+        }
+
+        world.AddChild(worldItem);
+        worldItem.GlobalPosition = position;
+        RefreshAccessibleStorage();
+        return true;
+    }
+
     public InventoryComponent(EquipmentComponent equipComponent)
     {
         BaseStorage = new StorageContainer(6, 4);
