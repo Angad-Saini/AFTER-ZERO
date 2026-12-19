@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cfafhxpexs1ud" path="res://src/Scenes/Player/Player.cs" id="1_4tblw"]
 [ext_resource type="Texture2D" uid="uid://dru6mrg1jxdjt" path="res://icon.svg" id="2_bt5cm"]
+[ext_resource type="PackedScene" uid="uid://ggdi58f1wl0l" path="res://src/UI/Inventory/inventory_ui.tscn" id="3_inventory"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jnyxo"]
 size = Vector2(63, 64)
@@ -20,3 +21,5 @@ shape = SubResource("RectangleShape2D_jnyxo")
 [node name="Weapon" type="Node2D" parent="." unique_id=326074059]
 
 [node name="WeaponSprite" type="Sprite2D" parent="Weapon" unique_id=1706365890]
+
+[node name="InventoryUI" parent="." instance=ExtResource("3_inventory")]
