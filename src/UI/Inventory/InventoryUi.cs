@@ -8,6 +8,7 @@ public partial class InventoryUi : CanvasLayer
     private VBoxContainer nearbyContent;
     private VBoxContainer storageContent;
     private GridContainer equipmentSlots;
+    private string pickupFeedback = "";
 
     public bool IsOpen { get; private set; }
 
@@ -22,6 +23,12 @@ public partial class InventoryUi : CanvasLayer
         root.Visible = false;
         AddMissingEquipmentSlots();
         Refresh();
+    }
+
+    public override void _Process(double delta)
+    {
+        if (IsOpen)
+            RefreshNearby();
     }
 
     public void Toggle()
@@ -47,6 +54,14 @@ public partial class InventoryUi : CanvasLayer
         RefreshEquipment();
         RefreshNearby();
         RefreshStorage();
+    }
+
+    public void ShowPickupFeedback(string message)
+    {
+        pickupFeedback = message;
+
+        if (IsOpen)
+            RefreshNearby();
     }
 
     private void AddMissingEquipmentSlots()
@@ -120,11 +135,42 @@ public partial class InventoryUi : CanvasLayer
     {
         ClearChildren(nearbyContent);
         nearbyContent.AddChild(new Label { Text = "NEARBY" });
-        nearbyContent.AddChild(new Label
+
+        int nearbyCount = 0;
+
+        foreach (Node node in GetTree().GetNodesInGroup("world_items"))
         {
-            Text = "No items nearby.",
-            AutowrapMode = TextServer.AutowrapMode.WordSmart
-        });
+            if (node is not WorldItem worldItem || worldItem.Item == null)
+                continue;
+
+            float distance = player.GlobalPosition.DistanceTo(worldItem.GlobalPosition);
+
+            if (distance > 120.0f)
+                continue;
+
+            nearbyCount++;
+            nearbyContent.AddChild(new Label
+            {
+                Text = worldItem.Item.Data.ItemName + "  ·  " + Mathf.RoundToInt(distance) + "m",
+                AutowrapMode = TextServer.AutowrapMode.WordSmart
+            });
+        }
+
+        if (nearbyCount == 0)
+        {
+            nearbyContent.AddChild(new Label
+            {
+                Text = "No items nearby.",
+                AutowrapMode = TextServer.AutowrapMode.WordSmart
+            });
+        }
+        else
+        {
+            nearbyContent.AddChild(new Label { Text = "Press E to pick up the closest item." });
+        }
+
+        if (!string.IsNullOrEmpty(pickupFeedback))
+            nearbyContent.AddChild(new Label { Text = pickupFeedback });
     }
 
     private void RefreshStorage()
