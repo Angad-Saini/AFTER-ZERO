@@ -1,3 +1,10 @@
 [gd_scene format=3 uid="uid://rigeimeal5gl"]
 
+[ext_resource type="PackedScene" uid="uid://caqwp1xku5css" path="res://src/Scenes/Items/WorldItem/world_item.tscn" id="1_world_item"]
+[ext_resource type="Resource" uid="uid://dd0y8qwkutofn" path="res://src/Resources/Items/steak.tres" id="2_steak"]
+
 [node name="World" type="Node2D" unique_id=969297695]
+
+[node name="Steak" parent="." instance=ExtResource("1_world_item")]
+position = Vector2(110, 0)
+ItemData = ExtResource("2_steak")
